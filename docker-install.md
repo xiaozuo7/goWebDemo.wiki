@@ -40,3 +40,19 @@ docker rmi [IMAGE ID]
 ```shell
 sudo docker exec -it [CONTAINER] bash
 ```
+
++ 容器加速
+
+> 位置：阿里云-->控制台-->产品与服务-->容器镜像服务
+
+```bash
+# ubuntu
+sudo mkdir -p /etc/docker
+sudo tee /etc/docker/daemon.json <<-'EOF'
+{
+  "registry-mirrors": ["https://kd5v1bsi.mirror.aliyuncs.com"]
+}
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart docker
+```
